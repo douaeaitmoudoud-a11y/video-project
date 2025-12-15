@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video with Subtitles</title>
+</head>
+<body>
+
+<video id="myVideo" width="800" controls>
+  <source src="./video.mp4" type="video/mp4">
+  <!-- We'll add track via JS -->
+</video>
+
+<div>
+  <button onclick="setSubtitle('French')">French</button>
+  <button onclick="setSubtitle('Spanish')">Spanish</button>
+  <button onclick="setSubtitle('English')">English</button>
+  <button onclick="setSubtitle('Arabic')">Arabic</button>
+</div>
+
+<script>
+const video = document.getElementById('myVideo');
+
+const subtitleFiles = {
+  'French': 'subs_fr.vtt',
+  'Spanish': 'subs_es.vtt',
+  'English': 'subs_en.vtt',
+  'Arabic': 'subs_ar.vtt'
+};
+
+let currentTrack = null;
+
+function setSubtitle(lang) {
+  // Remove current track if exists
+  if (currentTrack) {
+    video.removeChild(currentTrack);
+  }
+
+  // Create new track
+  const track = document.createElement('track');
+  track.kind = 'subtitles';
+  track.label = lang;
+  track.srclang = lang.substring(0,2).toLowerCase(); // fr, es, en, ar
+  track.src = subtitleFiles[lang];
+  track.default = true;
+  video.appendChild(track);
+
+  currentTrack = track;
+
+  // Force reload subtitles
+  video.textTracks[0].mode = 'showing';
+}
+</script>
+
+</body>
+</html>
